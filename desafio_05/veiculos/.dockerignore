@@ -1,0 +1,65 @@
+# Arquivos e diretórios a serem ignorados no build Docker
+
+# Node modules - serão reinstalados
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Build artifacts
+dist/
+build/
+
+# Logs
+logs/
+*.log
+
+# Arquivos de ambiente local
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Coverage reports
+coverage/
+*.lcov
+
+# Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Git
+.git/
+.gitignore
+
+# Docker files
+Dockerfile*
+docker-compose*.yml
+.dockerignore
+
+# Documentation (opcional - pode querer incluir)
+*.md
+docs/
+
+# Testes (para build de produção)
+test/
+*.spec.ts
+*.test.ts
+jest.config.js
+
+# Arquivos temporários
+tmp/
+temp/

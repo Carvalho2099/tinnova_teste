@@ -1,0 +1,54 @@
+# Docker Compose para API de Veículos
+version: '3.8'
+
+services:
+  # Aplicação principal
+  veiculos-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: veiculos-api
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - DATABASE_PATH=/app/data/database.sqlite
+    volumes:
+      # Banco de dados completamente no Docker
+      - sqlite_data_prod:/app/data
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:3000/api"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    networks:
+      - veiculos-network
+
+  # Nginx como proxy reverso (opcional, para produção)
+  nginx:
+    image: nginx:alpine
+    container_name: veiculos-nginx
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - veiculos-api
+    networks:
+      - veiculos-network
+    profiles:
+      - production
+
+# Volumes nomeados para persistência
+volumes:
+  sqlite_data_prod:
+    driver: local
+
+# Rede isolada para os serviços
+networks:
+  veiculos-network:
+    driver: bridge

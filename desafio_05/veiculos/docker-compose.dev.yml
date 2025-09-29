@@ -1,0 +1,72 @@
+# Docker Compose para Desenvolvimento
+version: '3.8'
+
+services:
+  # Aplicação em modo desenvolvimento
+  veiculos-api-dev:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    container_name: veiculos-api-dev
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=development
+      - PORT=3000
+      - DATABASE_PATH=/app/data/database.sqlite
+    volumes:
+      # Hot reload - mapear código fonte
+      - ./src:/app/src
+      - ./test:/app/test
+      - ./package.json:/app/package.json
+      - ./tsconfig.json:/app/tsconfig.json
+      - ./jest.config.js:/app/jest.config.js
+      - ./nest-cli.json:/app/nest-cli.json
+      # Banco de dados completamente no Docker
+      - sqlite_data_dev:/app/data
+      # Node modules como volume para performance
+      - node_modules_volume:/app/node_modules
+    stdin_open: true
+    tty: true
+    networks:
+      - veiculos-dev-network
+    command: ["npm", "run", "start:dev"]
+
+  # Serviço para executar testes
+  veiculos-tests:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    container_name: veiculos-tests
+    environment:
+      - NODE_ENV=test
+      - DATABASE_PATH=/app/data/test_database.sqlite
+    volumes:
+      # Mapear código fonte para testes
+      - ./src:/app/src
+      - ./test:/app/test
+      - ./package.json:/app/package.json
+      - ./tsconfig.json:/app/tsconfig.json
+      - ./jest.config.js:/app/jest.config.js
+      # Banco de dados de teste separado
+      - sqlite_data_test:/app/data
+      # Node modules como volume
+      - node_modules_volume:/app/node_modules
+    networks:
+      - veiculos-dev-network
+    profiles:
+      - testing
+    command: ["npm", "run", "test:watch"]
+
+volumes:
+  node_modules_volume:
+    driver: local
+  sqlite_data_dev:
+    driver: local
+  sqlite_data_test:
+    driver: local
+
+networks:
+  veiculos-dev-network:
+    driver: bridge
