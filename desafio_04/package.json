@@ -1,0 +1,12 @@
+{
+  "name": "desafio-04-tinnova",
+  "version": "1.0.0",
+  "description": "Implementação do cálculo de soma de múltiplos de 3 ou 5",
+  "main": "somaMultiplos.js",
+  "scripts": {
+    "test": "node teste.js",
+    "start": "node somaMultiplos.js"
+  },
+  "author": "",
+  "license": "ISC"
+}
