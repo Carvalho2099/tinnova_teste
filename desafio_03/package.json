@@ -1,0 +1,14 @@
+{
+  "name": "desafio_03",
+  "version": "1.0.0",
+  "description": "Programa para calcular fatorial",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "readline-sync": "^1.4.10"
+  }
+}
